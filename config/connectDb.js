@@ -7,10 +7,7 @@ const connectDb = async () => {
       throw new Error("DB_URL environment variable not set");
     }
 
-    await mongoose.connect(process.env.DB_URL, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    await mongoose.connect(process.env.DB_URL);
 
     console.log(`Server running on ${mongoose.connection.host}`.bgCyan.white);
   } catch (error) {
